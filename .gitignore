@@ -1,0 +1,8 @@
+# Rust & WASM build artifacts
+/target/
+/dist/
+/christmas_tree.wasm
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

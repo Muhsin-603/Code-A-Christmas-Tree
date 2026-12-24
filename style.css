@@ -1,0 +1,103 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, #161d34 0%, #0b1020 70%);
+  color: #e6edf3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.stage {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding: 1rem;
+}
+
+#tree {
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  line-height: 1.15;
+  letter-spacing: 0;
+  font-size: clamp(0.45rem, 1.45vw, 0.98rem);
+  cursor: pointer;
+  user-select: none;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  background: #0b1020;
+}
+
+#tree i {
+  font-style: normal;
+}
+
+.hud {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.status {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #e6edf3;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+button:hover {
+  border-color: #ffd166;
+}
+
+/* Palette classes matching src/canvas.rs Color enum */
+.c0  { color: #0b1020; }
+.c1  { color: #2b344d; }
+.c2  { color: #6c7a96; }
+.c3  { color: #4a5568; }
+.c4  { color: #5c4033; }
+.c5  { color: #8f2d36; }
+.c6  { color: #9b4a3a; }
+.c7  { color: #632c22; }
+.c8  { color: #7f4f24; }
+.c9  { color: #c9986b; }
+.c10 { color: #fff3b0; }
+.c11 { color: #ff9f1c; }
+.c12 { color: #e63946; }
+.c13 { color: #ff6b35; }
+.c14 { color: #1b4332; }
+.c15 { color: #2d6a4f; }
+.c16 { color: #52b788; }
+.c17 { color: #ffe066; }
+.c18 { color: #ffb703; }
+.c19 { color: #ffd166; }
+.c20 { color: #ff595e; }
+.c21 { color: #4ea8de; }
+.c22 { color: #48cae4; }
+.c23 { color: #c77dff; }
+.c24 { color: #f1f5f9; }
+.c25 { color: #94a3b8; }
+.c26 { color: #43618c; }
+.c27 { color: #2a3f5f; }
+.c28 { color: #7a1f2b; }

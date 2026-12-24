@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rust WASM Christmas Tree</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <pre id="tree" aria-label="Interactive 3D Christmas room">Loading Rust WASM…</pre>
+      <div class="hud">
+        <span id="status" class="status">Booting scene…</span>
+        <div class="actions">
+          <button id="santa-btn" type="button">Summon Santa</button>
+          <button id="toggle-btn" type="button">Pause</button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module">
+      const treeEl = document.getElementById("tree");
+      const statusEl = document.getElementById("status");
+      const toggleBtn = document.getElementById("toggle-btn");
+      const santaBtn = document.getElementById("santa-btn");
+      const decoder = new TextDecoder();
+
+      async function loadWasm() {
+        try {
+          return await WebAssembly.instantiateStreaming(fetch("./christmas_tree.wasm"));
+        } catch {
+          const bytes = await (await fetch("./christmas_tree.wasm")).arrayBuffer();
+          return await WebAssembly.instantiate(bytes);
+        }
+      }
+
+      const { instance } = await loadWasm();
+      const wasm = instance.exports;
+      wasm.init(Date.now() | 0);
+
+      const cols = wasm.width();
+      const rows = wasm.height();
+
+      function readStr(ptr, len) {
+        return decoder.decode(new Uint8Array(wasm.memory.buffer, ptr, len));
+      }
+
+      function paint() {
+        treeEl.innerHTML = readStr(wasm.frame_ptr(), wasm.frame_len());
+        statusEl.textContent = readStr(wasm.status_ptr(), wasm.status_len());
+      }
+
+      paint();
+
+      toggleBtn.addEventListener("click", () => {
+        const paused = wasm.toggle_pause() === 1;
+        toggleBtn.textContent = paused ? "Resume" : "Pause";
+        paint();
+      });
+
+      santaBtn.addEventListener("click", () => {
+        wasm.trigger_santa();
+        paint();
+      });
+
+      treeEl.addEventListener("click", (ev) => {
+        const rect = treeEl.getBoundingClientRect();
+        const col = Math.floor(((ev.clientX - rect.left) / rect.width) * cols);
+        const row = Math.floor(((ev.clientY - rect.top) / rect.height) * rows);
+        if (wasm.handle_click(col, row) === 1) {
+          paint();
+        }
+      });
+
+      let lastTick = 0;
+      function loop(now) {
+        if (now - lastTick >= 65) {
+          wasm.tick();
+          paint();
+          lastTick = now;
+        }
+        requestAnimationFrame(loop);
+      }
+
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>
